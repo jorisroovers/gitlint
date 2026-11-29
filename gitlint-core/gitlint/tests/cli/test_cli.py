@@ -1,5 +1,6 @@
 import os
 import platform
+import subprocess
 import sys
 from io import StringIO
 from unittest.mock import patch
@@ -46,6 +47,13 @@ class CLITests(BaseTestCase):
         """Test for --version option"""
         result = self.cli.invoke(cli.cli, ["--version"])
         self.assertEqual(result.output.split("\n")[0], f"cli, version {__version__}")
+
+    def test_module_entry_point(self):
+        result = subprocess.run(
+            [sys.executable, "-m", "gitlint", "--version"], capture_output=True, check=False, text=True
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.strip(), f"python -m gitlint, version {__version__}")
 
     @patch("gitlint.cli.get_stdin_data", return_value=False)
     @patch("gitlint.git.sh")

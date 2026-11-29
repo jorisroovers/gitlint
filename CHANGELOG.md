@@ -4,6 +4,9 @@ This file documents notable changes introduced in gitlint releases.
 
 # v0.20.0 (Unreleased)
 
+## Features
+- Support running the CLI with `python -m gitlint` ([#552](https://github.com/jorisroovers/gitlint/issues/552))
+
 # v0.19.1 (2023-03-10)
 
 ## Development
