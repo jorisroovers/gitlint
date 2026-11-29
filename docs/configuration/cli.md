@@ -1,6 +1,7 @@
 # Commandline config
 
 Gitlint behavior can be changed by various commandline flags and environment variables.
+You can also run the CLI with `python -m gitlint` and pass the same arguments.
 
 These fall in 2 categories:
 
