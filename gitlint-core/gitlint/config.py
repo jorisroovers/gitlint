@@ -177,6 +177,12 @@ class LintConfig:
             value = [rule.id for rule in self.rules]
         return self._ignore.set(value)
 
+    def add_ignored_rules(self, value) -> None:
+        if value == "all":
+            self.ignore = "all"
+        elif value:
+            self.ignore = [*self.ignore, *value.split(",")]
+
     @property
     def ignore_stdin(self):
         return self._ignore_stdin.value

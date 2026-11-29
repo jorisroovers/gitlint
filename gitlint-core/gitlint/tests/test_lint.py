@@ -125,6 +125,18 @@ class LintTests(BaseTestCase):
 
         self.assertListEqual(violations, expected)
 
+    def test_lint_combines_general_and_matching_rule_ignores(self):
+        config = LintConfig()
+        config.ignore = "B6"
+        config.set_rule_option("I1", "regex", "^WIP")
+        config.set_rule_option("I1", "ignore", "T5")
+        config.set_rule_option("I4", "regex", r"\[bot\]$")
+        config.set_rule_option("I4", "ignore", "T1")
+
+        title = "WIP " + "a" * 72 + "."
+        violations = GitLinter(config).lint(self.gitcommit(title, author_name="renovate[bot]"))
+        self.assertEqual([violation.rule_id for violation in violations], ["T3"])
+
     def test_lint_configuration_rule(self):
         # Test that all rules are ignored because of matching regex
         lint_config = LintConfig()

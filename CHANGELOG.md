@@ -4,6 +4,9 @@ This file documents notable changes introduced in gitlint releases.
 
 # v0.20.0 (Unreleased)
 
+## Bugfixes
+- Keep `general.ignore` and exclusions from matching ignore rules when linting a commit ([#555](https://github.com/jorisroovers/gitlint/issues/555))
+
 # v0.19.1 (2023-03-10)
 
 ## Development

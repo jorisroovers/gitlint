@@ -31,6 +31,7 @@ class ConfigurationRuleTests(BaseTestCase):
 
         # Matching regex with specific ignore
         rule = rules.IgnoreByTitle({"regex": "^Releäse(.*)", "ignore": "T1,B2"})
+        config = LintConfig()
         expected_config = LintConfig()
         expected_config.ignore = "T1,B2"
         rule.apply(config, commit)
@@ -68,6 +69,7 @@ class ConfigurationRuleTests(BaseTestCase):
 
         # Matching regex with specific ignore
         rule = rules.IgnoreByBody({"regex": "(.*)relëase(.*)", "ignore": "T1,B2"})
+        config = LintConfig()
         expected_config = LintConfig()
         expected_config.ignore = "T1,B2"
         rule.apply(config, commit)
@@ -124,6 +126,7 @@ class ConfigurationRuleTests(BaseTestCase):
 
         # Matching regex with specific ignore
         rule = rules.IgnoreByAuthorName({"regex": "(.*)nåme", "ignore": "T1,B2"})
+        config = LintConfig()
         expected_config = LintConfig()
         expected_config.ignore = "T1,B2"
         rule.apply(config, commit)
