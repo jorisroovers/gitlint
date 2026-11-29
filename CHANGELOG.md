@@ -4,6 +4,9 @@ This file documents notable changes introduced in gitlint releases.
 
 # v0.20.0 (Unreleased)
 
+## Bugfixes
+- Treat Git-generated `Reapply` commits as reverts ([#554](https://github.com/jorisroovers/gitlint/issues/554)).
+
 # v0.19.1 (2023-03-10)
 
 ## Development

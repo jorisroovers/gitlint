@@ -1,5 +1,6 @@
 import logging
 import os
+import re
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
@@ -282,7 +283,8 @@ class GitCommit:
 
     @property
     def is_revert_commit(self):
-        return self.message.title.startswith("Revert")
+        title = self.message.title
+        return title.startswith("Revert") or re.fullmatch(r'Reapply ".*"', title) is not None
 
     @property
     def changed_files(self):
