@@ -389,7 +389,7 @@ class IgnoreByTitle(ConfigurationRule):
         regex_method = Deprecation.get_regex_method(self, self.options["regex"])
 
         if regex_method(commit.message.title):
-            config.ignore = self.options["ignore"].value
+            config.add_ignored_rules(self.options["ignore"].value)
 
             message = (
                 f"Commit title '{commit.message.title}' matches the regex "
@@ -417,7 +417,7 @@ class IgnoreByBody(ConfigurationRule):
 
         for line in commit.message.body:
             if regex_method(line):
-                config.ignore = self.options["ignore"].value
+                config.add_ignored_rules(self.options["ignore"].value)
 
                 message = (
                     f"Commit message line '{line}' matches the regex '{self.options['regex'].value.pattern}',"
@@ -481,7 +481,7 @@ class IgnoreByAuthorName(ConfigurationRule):
         regex_method = Deprecation.get_regex_method(self, self.options["regex"])
 
         if regex_method(commit.author_name):
-            config.ignore = self.options["ignore"].value
+            config.add_ignored_rules(self.options["ignore"].value)
 
             message = (
                 f"Commit Author Name '{commit.author_name}' matches the regex "

@@ -259,6 +259,7 @@ Author email address must be a valid email address.
 [:octicons-tag-24: v0.10.0][v0.10.0] · **ID**: I1 · **Name**: ignore-by-title
 
 Ignore a commit based on matching its title.
+Rules ignored by this match are added to `general.ignore` and to any other matching ignore rules for the commit.
 
 ### Options
 
@@ -288,6 +289,7 @@ Ignore a commit based on matching its title.
 [:octicons-tag-24: v0.10.0][v0.10.0] · **ID**: I2 · **Name**: ignore-by-body
 
 Ignore a commit based on matching its body.
+Rules ignored by this match are added to `general.ignore` and to any other matching ignore rules for the commit.
 
 ### Options
 
@@ -346,6 +348,7 @@ Ignore certain lines in a commit body that match a regex.
 [:octicons-tag-24: v0.16.0][v0.16.0] · **ID**: I4 · **Name**: ignore-by-author-name
 
 Ignore a commit based on matching its author name.
+Rules ignored by this match are added to `general.ignore` and to any other matching ignore rules for the commit.
 
 ### Options
 
