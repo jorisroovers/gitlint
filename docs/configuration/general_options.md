@@ -554,7 +554,7 @@ Whether or not to ignore merge commits.
 ## ignore-revert-commits
 [:octicons-tag-24: v0.13.0][v0.13.0]
 
-Whether or not to ignore revert commits.
+Whether to ignore revert commits, including commits with the Git-generated `Reapply "…"` title.
 
 | Default value   | Type            | CLI flag                                   | Env var       |
 | --------------- | --------------- | ------------------------------------------ | ------------- |

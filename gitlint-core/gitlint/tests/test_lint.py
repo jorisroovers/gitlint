@@ -187,6 +187,19 @@ class LintTests(BaseTestCase):
             violations = linter.lint(commit)
             self.assertTrue(len(violations) > 0)
 
+    def test_lint_git_generated_reapply_commit(self):
+        config = LintConfig()
+        config.contrib = "contrib-title-conventional-commits"
+        linter = GitLinter(config)
+        commit = self.gitcommit('Reapply "fix: restore the original setting"\n\nThis reverts commit abcdef.')
+        self.assertEqual(linter.lint(commit), [])
+
+        ordinary_commit = self.gitcommit("Reapply the original setting\n\nExplain the update here.")
+        self.assertEqual([violation.rule_id for violation in linter.lint(ordinary_commit)], ["CT1"])
+
+        config.ignore_revert_commits = False
+        self.assertEqual([violation.rule_id for violation in linter.lint(commit)], ["CT1"])
+
     def test_lint_regex_rules(self):
         """Additional test for title-match-regex, body-match-regex"""
         commit = self.gitcommit(self.get_sample("commit_message/no-violations"))
