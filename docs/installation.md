@@ -51,6 +51,11 @@ brew install gitlint
 port install gitlint
 ```
 
+#### openSUSE
+```{.sh .copy}
+zypper install python3-gitlint
+```
+
 #### Ubuntu
 ```{.sh .copy}
 apt-get install gitlint
